@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제철초밥 Jejeol Sushi — English Menu</title>
+<link href="https:/fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+ :root {
+ --bg: #111010;
+ --bg2: #1c1b1b;
+ --bg3: #242323;
+ --paper: #f7f3ed;
+ --gold: #c9a55a;
+ --gold2: #e8c47a;
+ --text: #e8e4de;
+ --muted: #8a8480;
+ --line: #2e2c2c;
+ --red: #c0392b;
+ }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ body { background:var(--bg); color:var(--text); font-family:'Noto Sans KR', sans-serif; padding-bottom:60px; }
+
+ /* ── PRICE FONT: Gothic ── */
+ .price, .item-price, .set-price, .lb-price, .sake-price {
+ font-family:'Noto Sans KR', sans-serif !important;
+ font-weight:700 !important;
+ letter-spacing:0 !important;
+ }
+
+ /* ── OVERRIDE ALL SERIF FONTS TO GOTHIC ── */
+ .h-title, .h-loc, .sec-kr, .set-kr, .item-name-kr,
+ .sake-detail, .set-pcs, .sake-abv, .footer-logo,
+ .sub-label, .box-title, .how-title, .how-steps,
+ .set-tagline, .set-includes, .item-desc, .item-origin,
+ .allergen-text, .lb-item, .footer-sub, .footer-info, .footer-thanks,
+ .sec-num, .order-num, .set-order-num, .sake-num, .lb-num {
+ font-family:'Noto Sans KR', sans-serif !important;
+ }
+
+ /* ── HEADER ── */
+ .header { background:var(--bg); text-align:center; padding:48px 24px 36px; border-bottom:1px solid var(--line); position:relative; overflow:hidden; }
+ .header::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 50% at 50% 100%, rgba(201,165,90,.14) 0%, transparent 70%); }
+ .h-loc { font-family:'Shippori Mincho',serif; font-size:11px; letter-spacing:.4em; color:var(--gold); text-transform:uppercase; margin-bottom:12px; position:relative; }
+ .h-title { font-family:'Shippori Mincho',serif; font-size:clamp(36px,10vw,60px); font-weight:700; letter-spacing:.06em; line-height:1; margin-bottom:4px; position:relative; color:#fff; }
+ .h-en { font-size:clamp(13px,3.5vw,19px); font-weight:300; letter-spacing:.28em; color:rgba(232,196,122,.7); font-style:italic; margin-bottom:22px; position:relative; }
+ .h-div { width:52px; height:1px; background:var(--gold); margin:0 auto 16px; position:relative; }
+ .h-info { font-size:11px; letter-spacing:.12em; color:var(--muted); font-weight:300; position:relative; }
+
+ /* ── HOW TO ORDER ── */
+ .how-box { background:var(--gold); padding:16px 20px; }
+ .how-title { font-family:'Noto Sans KR',sans-serif; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#1a1410; margin-bottom:6px; }
+ .how-steps { font-size:13px; font-weight:300; line-height:1.9; color:#2a2010; font-family:'Cormorant Garamond',serif; }
+ .how-steps strong { font-weight:600; }
+
+ /* ── NOTICE ── */
+ .notice { background:var(--bg2); border-bottom:1px solid var(--line); text-align:center; padding:9px 16px; font-size:11.5px; color:var(--muted); font-style:italic; letter-spacing:.06em; }
+
+ /* ── LAYOUT ── */
+ .container { max-width:560px; margin:0 auto; padding:0 16px; }
+ .section { margin-top:32px; }
+
+ /* ── SECTION HEADER ── */
+ .sec-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+ .sec-num { font-family:'Shippori Mincho',serif; font-size:10px; color:var(--gold); letter-spacing:.14em; min-width:18px; }
+ .sec-titles { flex:1; }
+ .sec-en { font-size:clamp(17px,4.2vw,22px); font-weight:600; letter-spacing:.03em; line-height:1.1; color:#fff; }
+ .sec-kr { font-family:'Shippori Mincho',serif; font-size:11px; color:var(--muted); letter-spacing:.18em; margin-top:1px; }
+ .sec-line { flex:1; height:1px; background:var(--line); }
+
+ /* ── TAGS ── */
+ .tag { font-size:9px; letter-spacing:.07em; padding:2px 7px; border-radius:2px; font-family:'Noto Sans KR',sans-serif; font-weight:400; text-transform:uppercase; }
+ .t-raw { background:rgba(42,90,138,.25); color:#7ab0e0; border:1px solid rgba(122,176,224,.25); }
+ .t-shell { background:rgba(138,74,42,.25); color:#e0a878; border:1px solid rgba(224,168,120,.25); }
+ .t-veg { background:rgba(42,106,53,.25); color:#7acc8a; border:1px solid rgba(122,204,138,.25); }
+ .t-eel { background:rgba(106,42,138,.25); color:#c87ae0; border:1px solid rgba(200,122,224,.25); }
+ .t-pop { background:rgba(201,165,90,.2); color:var(--gold2); border:1px solid rgba(201,165,90,.3); }
+ .t-cooked { background:rgba(90,106,42,.25); color:#b0cc7a; border:1px solid rgba(176,204,122,.25); }
+ .t-sake { background:rgba(138,42,122,.25); color:#e07acc; border:1px solid rgba(224,122,204,.25); }
+ .item-tags { display:flex; gap:4px; margin-top:6px; flex-wrap:wrap; }
+
+ /* ── SET CARDS ── */
+ .set-card { background:var(--bg2); border:1px solid var(--line); border-radius:6px; padding:18px 20px 16px; margin-bottom:10px; position:relative; overflow:hidden; }
+ .set-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--gold), transparent); }
+ .set-card::after { content:''; position:absolute; bottom:-24px; right:-24px; width:100px; height:100px; border-radius:50%; background:rgba(201,165,90,.06); }
+ .set-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+ .set-badge { display:inline-block; background:var(--gold); color:#1a1410; font-family:'Noto Sans KR',sans-serif; font-size:9px; font-weight:700; letter-spacing:.1em; padding:2px 9px; border-radius:2px; text-transform:uppercase; margin-bottom:7px; }
+ .set-order-num { font-family:'Noto Sans KR',sans-serif; font-size:20px; font-weight:700; color:rgba(201,165,90,.45); line-height:1; padding-top:3px; flex-shrink:0; }
+ .set-name { font-size:clamp(16px,4vw,20px); font-weight:600; letter-spacing:.03em; line-height:1.2; color:#fff; }
+ .set-kr { font-family:'Shippori Mincho',serif; font-size:11px; color:rgba(138,132,128,.7); margin-top:2px; letter-spacing:.14em; }
+ .set-tagline { font-size:12.5px; color:rgba(232,228,222,.5); margin-top:8px; font-style:italic; font-weight:300; line-height:1.55; border-left:2px solid rgba(201,165,90,.35); padding-left:10px; }
+ .set-includes { font-size:12px; color:rgba(232,228,222,.55); margin-top:9px; font-weight:300; line-height:1.75; }
+ .set-price-row { display:flex; align-items:baseline; justify-content:space-between; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+ .set-price { font-size:clamp(20px,5vw,26px); color:var(--gold2); }
+ .set-pcs { font-size:11px; color:var(--muted); font-style:italic; font-family:'Cormorant Garamond',serif; }
+
+ /* ── REGULAR ITEMS ── */
+ .menu-list { display:flex; flex-direction:column; }
+ .menu-item { display:grid; grid-template-columns:36px 1fr auto; align-items:start; gap:0 12px; padding:14px 0; border-bottom:1px solid var(--line); }
+ .menu-item:last-child { border-bottom:none; }
+ .order-num { font-family:'Noto Sans KR',sans-serif; font-size:13px; font-weight:700; color:rgba(201,165,90,.5); line-height:1; padding-top:4px; }
+ .item-name-en { font-size:clamp(14px,3.6vw,17px); font-weight:600; letter-spacing:.02em; line-height:1.2; color:#fff; }
+ .item-name-kr { font-family:'Shippori Mincho',serif; font-size:11px; color:var(--muted); margin-top:2px; letter-spacing:.06em; }
+ .item-desc { font-size:12px; color:rgba(138,132,128,.85); margin-top:3px; font-style:italic; font-weight:300; line-height:1.5; }
+ .item-origin { font-size:10px; color:rgba(138,132,128,.6); margin-top:3px; font-family:'Noto Sans KR',sans-serif; font-weight:300; }
+ .item-price { font-size:clamp(14px,3.6vw,17px); color:var(--gold2); white-space:nowrap; padding-top:3px; text-align:right; }
+ .item-price span { font-size:10px; font-weight:300; color:var(--muted); display:block; text-align:right; margin-top:1px; font-family:'Cormorant Garamond',serif; }
+
+ /* ── LUNCH BANNER ── */
+ .lunch-banner { background:var(--bg2); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:4px; padding:14px 16px; margin-bottom:10px; display:grid; grid-template-columns:40px 1fr auto; gap:0 14px; align-items:center; }
+ .lb-num { font-family:'Noto Sans KR',sans-serif; font-size:15px; font-weight:700; color:rgba(201,165,90,.5); }
+ .lb-title { font-size:14px; font-weight:600; letter-spacing:.02em; color:#fff; }
+ .lb-item { font-size:11.5px; color:var(--muted); font-style:italic; margin-top:2px; line-height:1.5; }
+ .lb-price { font-size:17px; color:var(--gold2); white-space:nowrap; }
+
+ /* ── TWO-COL ── */
+ .two-col { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+
+ /* ── SAKE CARDS ── */
+ .sake-card { background:var(--bg2); border:1px solid var(--line); border-radius:4px; padding:14px 16px; margin-bottom:10px; display:grid; grid-template-columns:40px 1fr; gap:0 12px; align-items:start; }
+ .sake-num { font-family:'Noto Sans KR',sans-serif; font-size:16px; font-weight:700; color:rgba(201,165,90,.45); line-height:1; padding-top:3px; }
+ .sake-name { font-size:clamp(14px,3.5vw,17px); font-weight:600; color:#fff; }
+ .sake-detail { font-size:12px; color:var(--muted); font-style:italic; margin-top:4px; line-height:1.55; }
+ .sake-price-row { display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+ .sake-price { font-size:16px; color:var(--gold2); }
+ .sake-abv { font-size:11px; color:var(--muted); font-style:italic; font-family:'Cormorant Garamond',serif; }
+
+ /* ── DIVIDERS ── */
+ .sub-divider { height:1px; background:var(--line); margin:16px 0 10px; }
+ .sub-label { font-family:'Noto Sans KR',sans-serif; font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+
+ /* ── BOXES ── */
+ .info-box { margin-top:24px; border:1px solid var(--line); border-radius:4px; padding:16px 18px; background:var(--bg2); }
+ .box-title { font-family:'Noto Sans KR',sans-serif; font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+ .origin-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(115px,1fr)); gap:6px 10px; }
+ .origin-item { font-size:10.5px; color:var(--muted); line-height:1.5; font-family:'Noto Sans KR',sans-serif; font-weight:300; }
+ .origin-item strong { color:rgba(232,228,222,.7); font-weight:400; display:block; }
+ .allergen-text { font-size:12px; color:var(--muted); line-height:1.75; font-style:italic; font-weight:300; }
+ .tag-legend { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; }
+
+ .price-note { background:var(--bg2); border-left:3px solid var(--gold); padding:10px 14px; font-size:11.5px; color:var(--muted); font-style:italic; margin-top:24px; line-height:1.6; }
+
+ /* ── FOOTER ── */
+ .footer { text-align:center; margin-top:48px; padding:28px 16px 0; border-top:1px solid var(--line); }
+ .footer-logo { font-family:'Shippori Mincho',serif; font-size:24px; font-weight:700; letter-spacing:.1em; color:#fff; }
+ .footer-sub { font-size:11px; color:var(--muted); letter-spacing:.15em; margin-top:4px; font-style:italic; }
+ .footer-info { margin-top:16px; font-size:11px; color:var(--muted); line-height:2; }
+ .footer-thanks { color:var(--gold); margin-top:4px; font-size:12px; letter-spacing:.06em; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+ <div class="h-title">제철초밥</div>
+ <div class="h-en">Jejeol Sushi</div>
+ <div class="h-div"></div>
+ <div class="h-info">Jinju, South Korea · Seasonal Fresh Sushi</div>
+</div>
+
+<!-- HOW TO ORDER -->
+<div class="how-box">
+  <div class="how-title">📋 How to Order</div>
+  <div class="how-steps">
+    <strong>① Find</strong> what you want — each item has a code (e.g. <strong>B-01</strong>, <strong>D-03</strong>).<br>
+    <strong>② Show or say</strong> the code to the staff — no Korean needed.<br>
+    <strong>③ Point &amp; order.</strong> Staff are happy to help. 😊
+  </div>
+</div>
+
+<!-- QUICK GUIDE -->
+<div style="background:var(--bg3);border-bottom:1px solid var(--line);padding:10px 20px;font-size:11px;color:var(--muted);font-family:'Noto Sans KR',sans-serif;line-height:2;">
+  <strong style="color:var(--gold);">01</strong> Sashimi &nbsp;·&nbsp;
+  <strong style="color:var(--gold);">02</strong> Sushi Sets &nbsp;·&nbsp;
+  <strong style="color:var(--gold);">03</strong> Lunch Sets &nbsp;·&nbsp;
+  <strong style="color:var(--gold);">04</strong> Single-Type Sushi &nbsp;·&nbsp;
+  <strong style="color:var(--gold);">05</strong> Individual Pieces &nbsp;·&nbsp;
+  <strong style="color:var(--gold);">06</strong> Rice Bowls &nbsp;·&nbsp;
+  <strong style="color:var(--gold);">07</strong> Side Dishes &nbsp;·&nbsp;
+  <strong style="color:var(--gold);">08</strong> Drinks &nbsp;·&nbsp;
+  <strong style="color:var(--gold);">09</strong> Sake
+</div>
+
+<div class="container">
+
+ <!-- ══ 01 SASHIMI ══ -->
+ <div class="section">
+ <div class="sec-head">
+ <div class="sec-num">01</div>
+ <div class="sec-titles"><div class="sec-en">Sashimi</div></div>
+ <div class="sec-line"></div>
+ </div>
+
+ <div class="sub-label">Full Plates</div>
+ <div class="menu-list">
+
+ <div class="menu-item">
+ <div class="order-num">A-01</div>
+ <div>
+ <div class="item-name-en">Premium Assorted Sashimi</div>
+ 
+ <div class="item-desc">Chef's finest seasonal selection — the most luxurious platter we offer</div>
+ <div class="item-tags"><span class="tag t-raw">Raw</span><span class="tag t-pop">Premium</span></div>
+ </div>
+ <div class="item-price">₩65,000</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">A-02</div>
+ <div>
+ <div class="item-name-en">Assorted Sashimi</div>
+ 
+ <div class="item-desc">Seasonal mixed fish — a balanced sampler of today's best cuts</div>
+ <div class="item-tags"><span class="tag t-raw">Raw</span></div>
+ </div>
+ <div class="item-price">₩38,000</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">A-03</div>
+ <div>
+ <div class="item-name-en">Tuna Sashimi</div>
+ 
+ <div class="item-desc">Bluefin (France) + bigeye tuna (deep sea) — two grades, one stunning plate</div>
+ <div class="item-origin">Bluefin: France · Bigeye: Ocean-caught</div>
+ <div class="item-tags"><span class="tag t-raw">Raw</span></div>
+ </div>
+ <div class="item-price">₩38,000</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">A-04</div>
+ <div>
+ <div class="item-name-en">Salmon Sashimi</div>
+ 
+ <div class="item-desc">Norwegian Atlantic salmon — buttery, rich, melt-in-the-mouth</div>
+ <div class="item-origin">Norway</div>
+ <div class="item-tags"><span class="tag t-raw">Raw</span><span class="tag t-pop">Popular</span></div>
+ </div>
+ <div class="item-price">₩33,000</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">A-05</div>
+ <div>
+ <div class="item-name-en">Live Flounder Sashimi</div>
+ 
+ <div class="item-desc">Korean live-caught flounder — delicately mild, clean and firm</div>
+ <div class="item-origin">Korea (live-caught)</div>
+ <div class="item-tags"><span class="tag t-raw">Raw</span></div>
+ </div>
+ <div class="item-price">₩34,000</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">A-06</div>
+ <div>
+ <div class="item-name-en">Flounder &amp; Salmon Combo</div>
+ 
+ <div class="item-desc">Half live flounder, half salmon — best of both worlds</div>
+ <div class="item-tags"><span class="tag t-raw">Raw</span></div>
+ </div>
+ <div class="item-price">₩36,000</div>
+ </div>
+
+ </div>
+
+ <div class="sub-divider"></div>
+ <div class="sub-label">Mini Half Plates </div>
+ <div class="menu-list">
+
+ <div class="menu-item">
+ <div class="order-num">A-07</div>
+ <div><div class="item-name-en">Mini Salmon Sashimi</div><div class="item-tags"><span class="tag t-raw">Raw</span></div></div>
+ <div class="item-price">₩17,000</div>
+ </div>
+ <div class="menu-item">
+ <div class="order-num">A-08</div>
+ <div><div class="item-name-en">Mini Flounder Sashimi</div><div class="item-tags"><span class="tag t-raw">Raw</span></div></div>
+ <div class="item-price">₩23,000</div>
+ </div>
+ <div class="menu-item">
+ <div class="order-num">A-09</div>
+ <div><div class="item-name-en">Mini Tuna Sashimi</div><div class="item-tags"><span class="tag t-raw">Raw</span></div></div>
+ <div class="item-price">₩25,000</div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ══ 02 SUSHI SETS ══ -->
+ <div class="section">
+ <div class="sec-head">
+ <div class="sec-num">02</div>
+ <div class="sec-titles"><div class="sec-en">Sushi Sets</div></div>
+ <div class="sec-line"></div>
+ </div>
+
+ <div class="set-card">
+ <div class="set-badge">⭐ Chef's Special</div>
+ <div class="set-top">
+ <div><div class="set-name">Jejeol Special Sushi Set</div></div>
+ <div class="set-order-num">B-01</div>
+ </div>
+ <div class="set-tagline">Can't choose between sushi and sashimi? This set gives you both — the one most first-time guests end up ordering.</div>
+ <div class="set-includes">✦ 10 pcs seasonal nigiri &nbsp;+&nbsp; 6 pcs sashimi</div>
+ <div class="set-price-row"><div class="set-price">₩29,900</div><div class="set-pcs">10 nigiri + 6 sashimi</div></div>
+ </div>
+
+ <div class="set-card">
+ <div class="set-badge">Premium · 12 pcs</div>
+ <div class="set-top">
+ <div><div class="set-name">Jejeol Sushi Set B</div></div>
+ <div class="set-order-num">B-02</div>
+ </div>
+ <div class="set-tagline">Every premium topping on the menu — including aburi (torched) salmon, live abalone and scallop.</div>
+ <div class="set-includes">✦ Flounder ×3 · Salmon ×3 (incl. 1 aburi/torched) · Tuna ×2 · Sweet shrimp ×1 · Soy-glazed shrimp ×1 · Abalone ×1 · Scallop ×1</div>
+ <div class="set-price-row"><div class="set-price">₩22,900</div><div class="set-pcs">12 pcs</div></div>
+ </div>
+
+ <div class="set-card">
+ <div class="set-badge">12 pcs</div>
+ <div class="set-top">
+ <div><div class="set-name">Jejeol Sushi Set A</div></div>
+ <div class="set-order-num">B-03</div>
+ </div>
+ <div class="set-tagline">The complete classic — wide variety, generous portions, great value for a full meal.</div>
+ <div class="set-includes">✦ Flounder ×3 · Salmon ×2 · Tuna ×2 · Red shrimp ×1 · Sweet shrimp ×1 · Abalone ×1 · Soy-glazed shrimp ×1 · Eel ×1</div>
+ <div class="set-price-row"><div class="set-price">₩19,900</div><div class="set-pcs">12 pcs</div></div>
+ </div>
+
+ <div class="set-card">
+ <div class="set-badge">10 pcs</div>
+ <div class="set-top">
+ <div><div class="set-name">Jejeol Select Sushi</div></div>
+ <div class="set-order-num">B-04</div>
+ </div>
+ <div class="set-tagline">Chef's focused selection — less quantity, higher quality per piece. Includes swordfish .</div>
+ <div class="set-includes">✦ Flounder ×3 · Salmon ×2 · Tuna ×1 · Swordfish (/ Xiphias) ×1 · Soy-glazed shrimp ×1 · Eel ×1</div>
+ <div class="set-price-row"><div class="set-price">₩16,900</div><div class="set-pcs">10 pcs</div></div>
+ </div>
+
+ <div class="set-card">
+ <div class="set-badge">Entry · 10 pcs</div>
+ <div class="set-top">
+ <div><div class="set-name">Jejeol Assorted Sushi</div></div>
+ <div class="set-order-num">B-05</div>
+ </div>
+ <div class="set-tagline">New to Korean sushi? Start here — a little of everything, including cooked options.</div>
+ <div class="set-includes">✦ Flounder ×2 · Salmon ×2 · Tuna ×2 · Boiled shrimp ×1 · Egg ×1 · Tofu skin (inari) ×1 · Futomaki roll ×1</div>
+ <div class="set-price-row"><div class="set-price">₩12,900</div><div class="set-pcs">10 pcs</div></div>
+ </div>
+
+ </div>
+
+ <!-- ══ 03 LUNCH SETS ══ -->
+ <div class="section">
+ <div class="sec-head">
+ <div class="sec-num">03</div>
+ <div class="sec-titles"><div class="sec-en">Lunch Sets</div></div>
+ <div class="sec-line"></div>
+ </div>
+ <div class="lunch-banner">
+ <div class="lb-num">C-01</div>
+ <div>
+ <div class="lb-title">Sushi + Tonkatsu (Pork Cutlet)</div>
+ <div class="lb-item">6 pcs assorted nigiri + crispy breaded pork cutlet</div>
+ </div>
+ <div class="lb-price">₩12,900</div>
+ </div>
+ <div class="lunch-banner">
+ <div class="lb-num">C-02</div>
+ <div>
+ <div class="lb-title">Sushi + Udon</div>
+ <div class="lb-item">6 pcs assorted nigiri + Japanese wheat noodle soup</div>
+ </div>
+ <div class="lb-price">₩10,900</div>
+ </div>
+ </div>
+
+ <!-- ══ 04 SINGLE-TYPE SUSHI ══ -->
+ <div class="section">
+ <div class="sec-head">
+ <div class="sec-num">04</div>
+ <div class="sec-titles"><div class="sec-en">Single-Type Sushi</div></div>
+ <div class="sec-line"></div>
+ </div>
+ <div class="menu-list">
+
+ <div class="menu-item">
+ <div class="order-num">D-01</div>
+ <div><div class="item-name-en">Live Flounder Sushi</div><div class="item-origin">Korea (live-caught)</div><div class="item-tags"><span class="tag t-raw">Raw</span></div></div>
+ <div class="item-price">₩18,000<span>10 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">D-02</div>
+ <div><div class="item-name-en">Salmon Sushi</div><div class="item-origin">Norway</div><div class="item-tags"><span class="tag t-raw">Raw</span><span class="tag t-pop">Popular</span></div></div>
+ <div class="item-price">₩16,000<span>10 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">D-03</div>
+ <div><div class="item-name-en">Eel Sushi (Unagi)</div><div class="item-desc">Grilled freshwater eel with sweet tare glaze</div><div class="item-origin">China (farmed)</div><div class="item-tags"><span class="tag t-eel">Cooked · Eel</span></div></div>
+ <div class="item-price">₩19,000<span>8 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">D-04</div>
+ <div><div class="item-name-en">Boiled Shrimp Sushi</div><div class="item-origin">Vietnam</div><div class="item-tags"><span class="tag t-cooked">Cooked</span><span class="tag t-shell">Shellfish</span></div></div>
+ <div class="item-price">₩12,000<span>10 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">D-05</div>
+ <div><div class="item-name-en">Egg Sushi (Tamagoyaki)</div><div class="item-desc">Sweet rolled Japanese omelette — no raw fish</div><div class="item-origin">Korea</div><div class="item-tags"><span class="tag t-cooked">Cooked</span><span class="tag t-veg">No Raw Fish</span></div></div>
+ <div class="item-price">₩6,000<span>5 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">D-06</div>
+ <div><div class="item-name-en">Tofu Skin Sushi (Inari)</div><div class="item-desc">Sweet seasoned tofu pockets — vegetarian-friendly</div><div class="item-tags"><span class="tag t-veg">Vegetarian-friendly</span></div></div>
+ <div class="item-price">₩6,000<span>5 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">D-07</div>
+ <div><div class="item-name-en">Soy-Glazed Shrimp Sushi</div><div class="item-desc">Shrimp marinated in savory soy sauce</div><div class="item-tags"><span class="tag t-shell">Shellfish</span></div></div>
+ <div class="item-price">₩9,000<span>5 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">D-08</div>
+ <div><div class="item-name-en">Conch Sushi (Whelk)</div><div class="item-desc">Sliced sea conch — firm, chewy, savory</div><div class="item-tags"><span class="tag t-shell">Shellfish</span></div></div>
+ <div class="item-price">₩16,000<span>10 pcs</span></div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ══ 05 INDIVIDUAL PIECES ══ -->
+ <div class="section">
+ <div class="sec-head">
+ <div class="sec-num">05</div>
+ <div class="sec-titles"><div class="sec-en">Individual Pieces</div></div>
+ <div class="sec-line"></div>
+ </div>
+ <p style="font-size:12px;color:var(--muted);font-style:italic;margin-bottom:10px;">Add any single piece to customize your meal.</p>
+ <div class="two-col">
+
+ <div class="menu-item">
+ <div class="order-num" style="font-size:11px;">E-01</div>
+ <div><div class="item-name-en">Conch (Whelk)</div><div class="item-tags"><span class="tag t-shell">Shellfish</span></div></div>
+ <div class="item-price">₩1,800</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num" style="font-size:11px;">E-02</div>
+ <div>
+ <div class="item-name-en">Swordfish</div>
+ 
+ <div class="item-desc" style="font-size:10.5px;">Xiphias — firm white fish with clean flavour</div>
+ <div class="item-tags"><span class="tag t-raw">Raw</span></div>
+ </div>
+ <div class="item-price">₩2,800</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num" style="font-size:11px;">E-03</div>
+ <div><div class="item-name-en">Soy-Glazed Shrimp</div><div class="item-tags"><span class="tag t-shell">Shellfish</span></div></div>
+ <div class="item-price">₩1,800</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num" style="font-size:11px;">E-04</div>
+ <div><div class="item-name-en">Engawa</div><div class="item-desc" style="font-size:10.5px;">Flounder fin muscle — chewy &amp; rich</div><div class="item-tags"><span class="tag t-raw">Raw</span></div></div>
+ <div class="item-price">₩2,500</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num" style="font-size:11px;">E-05</div>
+ <div><div class="item-name-en">Flounder</div><div class="item-tags"><span class="tag t-raw">Raw</span></div></div>
+ <div class="item-price">₩2,200</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num" style="font-size:11px;">E-06</div>
+ <div><div class="item-name-en">Shrimp</div><div class="item-tags"><span class="tag t-shell">Shellfish</span></div></div>
+ <div class="item-price">₩1,500</div>
+ </div>
+
+ <div class="menu-item" style="border-bottom:none;">
+ <div class="order-num" style="font-size:11px;">E-07</div>
+ <div><div class="item-name-en">Salmon</div><div class="item-tags"><span class="tag t-raw">Raw</span></div></div>
+ <div class="item-price">₩2,200</div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ══ 06 RICE BOWLS ══ -->
+ <div class="section">
+ <div class="sec-head">
+ <div class="sec-num">06</div>
+ <div class="sec-titles"><div class="sec-en">Rice Bowl Dishes</div></div>
+ <div class="sec-line"></div>
+ </div>
+ <div class="menu-list">
+
+ <div class="menu-item">
+ <div class="order-num">F-01</div>
+ <div><div class="item-name-en">Eel Rice Bowl (Unadon)</div><div class="item-desc">Glazed grilled eel over steamed rice — a Japanese comfort classic</div><div class="item-tags"><span class="tag t-eel">Cooked · Eel</span></div></div>
+ <div class="item-price">₩16,000</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">F-02</div>
+ <div><div class="item-name-en">Chirashi Bowl</div><div class="item-desc">Scattered sashimi over seasoned sushi rice — casual and colourful</div><div class="item-tags"><span class="tag t-raw">Raw</span></div></div>
+ <div class="item-price">₩12,000</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">F-03</div>
+ <div><div class="item-name-en">Salmon Rice Bowl (Sake-don)</div><div class="item-desc">Fresh salmon over warm rice with house sauce</div><div class="item-tags"><span class="tag t-raw">Raw</span><span class="tag t-pop">Popular</span></div></div>
+ <div class="item-price">₩13,900</div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ══ 07 SIDE DISHES ══ -->
+ <div class="section">
+ <div class="sec-head">
+ <div class="sec-num">07</div>
+ <div class="sec-titles"><div class="sec-en">Side Dishes</div></div>
+ <div class="sec-line"></div>
+ </div>
+ <div class="menu-list">
+
+ <div class="menu-item">
+ <div class="order-num">G-01</div>
+ <div><div class="item-name-en">Futomaki Roll</div><div class="item-desc">Thick Japanese rice roll with assorted fillings</div></div>
+ <div class="item-price">₩22,000<span>10 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">G-02</div>
+ <div><div class="item-name-en">Futomaki Roll (Half)</div></div>
+ <div class="item-price">₩12,000<span>5 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">G-03</div>
+ <div><div class="item-name-en">King Shrimp</div><div class="item-tags"><span class="tag t-shell">Shellfish</span></div></div>
+ <div class="item-price">₩11,000<span>3 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">G-04</div>
+ <div><div class="item-name-en">King Shrimp (Large)</div><div class="item-tags"><span class="tag t-shell">Shellfish</span></div></div>
+ <div class="item-price">₩19,000<span>5 pcs</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">G-05</div>
+ <div><div class="item-name-en">Udon Noodle Soup</div><div class="item-desc">Japanese wheat noodles in hot dashi broth</div></div>
+ <div class="item-price">₩7,900</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">G-06</div>
+ <div><div class="item-name-en">Tonkatsu (Pork Cutlet)</div><div class="item-desc">Crispy breaded pork cutlet with sauce</div><div class="item-origin">Korean pork</div></div>
+ <div class="item-price">₩9,900</div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">G-07</div>
+ <div><div class="item-name-en">Chicken Karaage</div><div class="item-desc">Japanese-style crispy fried chicken</div><div class="item-origin">Thailand</div></div>
+ <div class="item-price">₩9,900<span>300g</span></div>
+ </div>
+
+ <div class="menu-item">
+ <div class="order-num">G-08</div>
+ <div><div class="item-name-en">Volkatsu (Fish Cake Cutlet)</div><div class="item-desc">Crispy fried fish cake balls</div><div class="item-origin">Korea</div></div>
+ <div class="item-price">₩9,900<span>5 pcs</span></div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- ══ 08 DRINKS ══ -->
+ <div class="section">
+ <div class="sec-head">
+ <div class="sec-num">08</div>
+ <div class="sec-titles"><div class="sec-en">Drinks &amp; Alcohol</div></div>
+ <div class="sec-line"></div>
+ </div>
+
+ <div class="sub-label">Soft Drinks</div>
+ <div class="menu-list">
+ <div class="menu-item">
+ <div class="order-num">H-01</div>
+ <div><div class="item-name-en">Zero Cola / Cola / Fanta / Cider / Tonic Water</div></div>
+ <div class="item-price">₩2,000<span>each</span></div>
+ </div>
+ </div>
+
+ <div class="sub-divider"></div>
+ <div class="sub-label">Beer &amp; Spirits</div>
+ <div class="menu-list">
+ <div class="menu-item">
+ <div class="order-num">H-02</div>
+ <div><div class="item-name-en">Suntory Draft Beer 生ビール</div><div class="item-desc">Pairs perfectly with sushi and sashimi</div></div>
+ <div class="item-price">₩7,000</div>
+ </div>
+ <div class="menu-item">
+ <div class="order-num">H-03</div>
+ <div><div class="item-name-en">Draft Beer 300cc</div></div>
+ <div class="item-price">₩3,500</div>
+ </div>
+ <div class="menu-item">
+ <div class="order-num">H-04</div>
+ <div><div class="item-name-en">Draft Beer 500cc</div></div>
+ <div class="item-price">₩5,000</div>
+ </div>
+ <div class="menu-item">
+ <div class="order-num">H-05</div>
+ <div><div class="item-name-en">Soju</div><div class="item-desc">Korean distilled spirit — try it with sashimi</div></div>
+ <div class="item-price">₩5,000</div>
+ </div>
+ <div class="menu-item">
+ <div class="order-num">H-06</div>
+ <div><div class="item-name-en">Bottled Beer</div></div>
+ <div class="item-price">₩5,000</div>
+ </div>
+ </div>
+
+ <div class="sub-divider"></div>
+ <div class="sub-label">Highball</div>
+ <div class="menu-list">
+ <div class="menu-item">
+ <div class="order-num">H-07</div>
+ <div><div class="item-name-en">Jim Beam Highball</div></div>
+ <div class="item-price">₩7,000</div>
+ </div>
+ <div class="menu-item">
+ <div class="order-num">H-08</div>
+ <div><div class="item-name-en">Suntory Highball</div></div>
+ <div class="item-price">₩8,000</div>
+ </div>
+ <div class="menu-item">
+ <div class="order-num">H-09</div>
+ <div><div class="item-name-en">Lemon Sawa</div><div class="item-desc">Light lemon sour — refreshing with any sushi</div></div>
+ <div class="item-price">₩7,000</div>
+ </div>
+ </div>
+ </div>
+
+ <!-- ══ 09 SAKE ══ -->
+ <div class="section">
+ <div class="sec-head">
+ <div class="sec-num">09</div>
+ <div class="sec-titles"><div class="sec-en">Japanese Sake 日本酒</div></div>
+ <div class="sec-line"></div>
+ </div>
+ <p style="font-size:12px;color:var(--muted);font-style:italic;margin-bottom:12px;">All premium Junmai grade. Ask staff for a recommendation. 🍶</p>
+
+ <div class="sake-card">
+ <div class="sake-num">I-01</div>
+ <div>
+ <div class="item-tags" style="margin-bottom:5px;"><span class="tag t-sake">Dassai 獺祭 · Junmai Daiginjo</span></div>
+ <div class="sake-name">Dassai 23</div>
+ <div class="sake-detail">Japan's most celebrated sake — exquisitely refined, perfect balance of sweetness and acidity.</div>
+ <div class="sake-price-row"><div class="sake-price">₩230,000</div><div class="sake-abv">16% ABV</div></div>
+ </div>
+ </div>
+
+ <div class="sake-card">
+ <div class="sake-num">I-02</div>
+ <div>
+ <div class="item-tags" style="margin-bottom:5px;"><span class="tag t-sake">Dassai 獺祭 · Junmai Daiginjo</span></div>
+ <div class="sake-name">Dassai 45</div>
+ <div class="sake-detail">Gentle sweetness with a crisp, refreshing finish. The accessible entry point to Dassai.</div>
+ <div class="sake-price-row"><div class="sake-price">₩98,000</div><div class="sake-abv">16% ABV</div></div>
+ </div>
+ </div>
+
+ <div class="sake-card">
+ <div class="sake-num">I-03</div>
+ <div>
+ <div class="item-tags" style="margin-bottom:5px;"><span class="tag t-sake">Kubota 久保田 · Junmai Daiginjo</span></div>
+ <div class="sake-name">Kubota Manju</div>
+ <div class="sake-detail">Deep umami, very dry with almost no sweetness. Sophisticated and elegant — pairs perfectly with fatty sashimi.</div>
+ <div class="sake-price-row"><div class="sake-price">₩240,000</div><div class="sake-abv">15% ABV</div></div>
+ </div>
+ </div>
+
+ <div class="sake-card">
+ <div class="sake-num">I-04</div>
+ <div>
+ <div class="item-tags" style="margin-bottom:5px;"><span class="tag t-sake">Kubota 久保田 · Honjozo</span></div>
+ <div class="sake-name">Kubota Senju</div>
+ <div class="sake-detail">Clean, light, and dry. An approachable everyday sake — great with lighter fish.</div>
+ <div class="sake-price-row"><div class="sake-price">₩75,000</div><div class="sake-abv">15% ABV</div></div>
+ </div>
+ </div>
+
+ <div class="sake-card">
+ <div class="sake-num">I-05</div>
+ <div>
+ <div class="item-tags" style="margin-bottom:5px;"><span class="tag t-sake">Sen no Yume 千の夢</span></div>
+ <div class="sake-name">Sen no Yume</div>
+ <div class="sake-detail">Soft and gentle with mild sweetness. Easy-drinking and crowd-pleasing — a great first sake.</div>
+ <div class="sake-price-row"><div class="sake-price">₩40,000</div><div class="sake-abv">15% ABV</div></div>
+ </div>
+ </div>
+
+ </div>
+
+ <!-- PRICE NOTE -->
+ <div class="price-note">
+ All prices include VAT. Prices and menu items may change based on seasonal fish availability.
+ </div>
+
+ <!-- ORIGINS -->
+ <div class="info-box">
+ <div class="box-title">🗺 Ingredient Origins</div>
+ <div class="origin-grid">
+ <div class="origin-item"><strong>Flounder</strong>Korea</div>
+ <div class="origin-item"><strong>Sea bream</strong>Korea</div>
+ <div class="origin-item"><strong>Salmon</strong>Norway</div>
+ <div class="origin-item"><strong>Rice</strong>Korea</div>
+ <div class="origin-item"><strong>Abalone</strong>Korea</div>
+ <div class="origin-item"><strong>Bluefin tuna</strong>France</div>
+ <div class="origin-item"><strong>Bigeye tuna</strong>Deep sea</div>
+ <div class="origin-item"><strong>Eel</strong>China</div>
+ <div class="origin-item"><strong>Shrimp</strong>Vietnam</div>
+ <div class="origin-item"><strong>Egg</strong>Korea</div>
+ <div class="origin-item"><strong>Udon noodle</strong>Australia</div>
+ <div class="origin-item"><strong>Karaage chicken</strong>Thailand</div>
+ <div class="origin-item"><strong>Fish cake</strong>Japan</div>
+ <div class="origin-item"><strong>Volkatsu</strong>Korea</div>
+ <div class="origin-item"><strong>Pork</strong>Korea</div>
+ </div>
+ </div>
+
+ <!-- ALLERGEN -->
+ <div class="info-box">
+ <div class="box-title">⚠ Allergen Information</div>
+ <p class="allergen-text">Our menu contains <strong style="color:rgba(232,228,222,.8);">fish, shellfish, soy, wheat</strong> (soy sauce &amp; udon), <strong style="color:rgba(232,228,222,.8);">eggs, sesame</strong>, and <strong style="color:rgba(232,228,222,.8);">pork</strong>. Raw fish items are not recommended for pregnant guests or those with weakened immune systems. Please inform your server of any allergies. We are happy to help. 🙏</p>
+ <div class="tag-legend">
+ <span class="tag t-raw">Raw Fish</span>
+ <span class="tag t-cooked">Cooked</span>
+ <span class="tag t-shell">Shellfish</span>
+ <span class="tag t-eel">Eel</span>
+ <span class="tag t-veg">No Raw Fish</span>
+ </div>
+ </div>
+
+ <!-- FOOTER -->
+ <div class="footer">
+ <div class="footer-logo">제철초밥</div>
+ <div class="footer-sub">Jejeol Sushi</div>
+ <div class="footer-thanks">Thank you for visiting us.</div>
+ </div>
+
+</div>
+</body>
+</html>
